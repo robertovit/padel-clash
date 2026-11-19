@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.local
+sim/.out/
+test-results/
+playwright-report/
+sim/.cache
+dist-artifact/

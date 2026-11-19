@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+/*
+ * Palette and type as Tailwind theme tokens: bg-night, text-lime, font-display …
+ * Editorial direction (docs/ART_DIRECTION.md): paper, ink, court blue and signal red.
+ * Token names are semantic, not literal: `lime` = you / energy / pressure (court blue),
+ * `flare` = rival threat and the End Rally action (signal red), `teal` = guard and
+ * information (green), `chalk` = text (ink), `night`/`deep` = paper surfaces.
+ */
+@theme {
+  --color-night: #ebe4d6;
+  --color-deep: #f6f1e6;
+  --color-deeper: #efe9dc;
+  --color-court: #3165e6;
+  --color-court-hi: #3d72f0;
+  --color-lime: #2350d8;
+  --color-teal: #14866a;
+  --color-flare: #e23b20;
+  --color-chalk: #141414;
+  --color-fog: #6c6558;
+  --color-line: rgb(20 20 20 / 0.16);
+
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --font-label: "Space Mono", ui-monospace, monospace;
+
+  --shadow-panel: 5px 5px 0 #141414;
+  --shadow-glow-lime: 3px 3px 0 #141414;
+  --shadow-glow-flare: 3px 3px 0 #141414;
+}
+
+/* Desktop screens with little height (e.g. 1280×720 laptops): compact cards. */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 820px));
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--ed-paper-bg);
+    color: var(--color-chalk);
+    font-family: var(--font-body);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    /* Paper grain (inline SVG noise, no assets). */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Printed panel: paper stock, ink border, hard offset shadow. */
+  .panel {
+    position: relative;
+    background: var(--ed-paper);
+    border: 2px solid var(--ed-ink);
+    border-radius: 3px;
+    box-shadow: var(--shadow-panel);
+  }
+
+  /* Kept as a hook; the printed look has no stripes. */
+  .panel-stripes {
+    background: var(--ed-paper);
+  }
+
+  .label {
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgb(20 20 20 / 0.62);
+  }
+
+  /* Match screen grid. Areas re-flow for narrow screens below. */
+  .match-layout {
+    display: grid;
+    gap: 14px;
+    padding: 14px;
+    min-height: 100dvh;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "hud"
+      "court"
+      "hand"
+      "actions"
+      "panel";
+  }
+
+  @media (min-width: 1024px) {
+    .match-layout {
+      height: 100dvh;
+      min-height: 640px;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        "hud hud"
+        "court panel"
+        "hand actions";
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .match-layout {
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 18px;
+      padding: 18px;
+    }
+  }
+
+  .area-hud { grid-area: hud; }
+  .area-court { grid-area: court; }
+  .area-panel { grid-area: panel; }
+  .area-hand { grid-area: hand; }
+  .area-actions { grid-area: actions; }
+
+  /* Court tokens glide between positions (SVG transform, origin at the feet). */
+  .court-move {
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* The court on a court-blue poster, with a giant outlined masthead behind it. */
+  .arena {
+    background: var(--ed-blue);
+    border: 2px solid var(--ed-ink);
+    border-radius: 3px;
+    box-shadow: 6px 6px 0 var(--ed-ink);
+  }
+  .arena::before {
+    content: "PADEL CLASH";
+    position: absolute;
+    z-index: -1;
+    left: -1%;
+    bottom: -5%;
+    font: 400 clamp(4.5rem, 15vw, 15rem) / 0.8 "Anton", sans-serif;
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(255 255 255 / 0.2);
+    white-space: nowrap;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .court-move {
+    transition: none;
+  }
+}
+
+@keyframes sheen {
+  0%,
+  60% {
+    transform: translateX(0) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(450%) skewX(-12deg);
+  }
+}
+
+/* Card-play callouts on court: pop, settle, drift up and fade. */
+.float-callout {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: float-callout 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes float-callout {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.7);
+  }
+  14% {
+    opacity: 1;
+    transform: translateY(0) scale(1.12);
+  }
+  28% {
+    transform: translateY(-4px) scale(1);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) scale(1);
+  }
+}

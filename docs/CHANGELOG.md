@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10 – Development stopped
+
+- The project is left unfinished (decision 66). README and ROADMAP say so.
+
 ## 2026-11-03 – First-time clarity
 
 Fixes from the first playtest (`docs/PLAYTEST.md`, session 1):

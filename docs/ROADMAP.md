@@ -1,5 +1,7 @@
 # Roadmap
 
+> **Status (2026-12-10): development stopped.** Padel Clash was the owner's first game design exercise. It was left unfinished because the core loop and the game feel (juice) did not become interesting enough (decision 66). The table below is the state at that point.
+
 Rule: one major system at a time; a small polished experience beats many unfinished features.
 
 | Phase | Status |

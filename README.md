@@ -2,7 +2,9 @@
 
 Padel-aiheinen taktinen deckbuilding-roguelite. Vuoropohjaista korttipeliä, jossa jokainen kortti on lyönti, liike tai taktinen ratkaisu padelrallissa. Tavoitteena on uramoodi turnauksineen, harjoitteluineen ja rivaaleineen.
 
-**Tila: Phase 3 (ydinpelattavuus ja tasapaino) käynnissä.** Pelattava ottelu kahta eri vastustaja-arkkityyppiä vastaan, aloituspakka, kuusi pelaajaominaisuutta, energian säästäminen ja tärkeät pisteet. Uramoodia ei vielä ole.
+> **Tila: kesken jätetty projekti.** Padel Clash oli ensimmäinen game design -harjoitukseni. Jätin projektin kesken, koska en omasta mielestäni saanut pelin ydinsilmukkaa (core loop) enkä tuntumaa (juice) tarpeeksi mielenkiintoisiksi. Repo on jätetty näkyville sellaisenaan: peli on pelattava, ja suunnittelupäätökset, tasapainomittaukset ja pelitestien havainnot on kirjattu `docs/`-kansioon.
+
+Pelattavissa on lyhyt turnaus (kolme ottelua: kaksi vastustajaa arvotaan kolmesta arkkityypistä, finaalissa odottaa pomo), turnauskartta korttipalkintoineen, poistoineen ja päivityksineen, 20 korttia, kuusi pelaajaominaisuutta, energian säästäminen, tärkeät pisteet ja valmentajan muistilaput ensimmäiseen peliin.
 
 ![Padel Clash, turnausnäkymä](docs/img/tournament.png)
 
@@ -116,4 +118,4 @@ src/
   utils/          siemenellinen satunnaislukugeneraattori
 ```
 
-Uramoodi tulee myöhemmin. Pelitilaa muutetaan aina moottorin kautta, ja React-komponentit vain näyttävät tilan ja välittävät toiminnot storelle. Seuraavat askeleet ovat tiedostossa [docs/ROADMAP.md](docs/ROADMAP.md).
+Pelitilaa muutetaan aina moottorin kautta, ja React-komponentit vain näyttävät tilan ja välittävät toiminnot storelle. Keskeneräiset vaiheet ja ideat ovat tiedostossa [docs/ROADMAP.md](docs/ROADMAP.md).

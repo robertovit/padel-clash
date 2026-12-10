@@ -7,8 +7,20 @@ Padel-aiheinen taktinen deckbuilding-roguelite. Vuoropohjaista korttipeliä, jos
 Pelattavissa on lyhyt turnaus (kolme ottelua: kaksi vastustajaa arvotaan kolmesta arkkityypistä, finaalissa odottaa pomo), turnauskartta korttipalkintoineen, poistoineen ja päivityksineen, 20 korttia, kuusi pelaajaominaisuutta, energian säästäminen, tärkeät pisteet ja valmentajan muistilaput ensimmäiseen peliin.
 
 **Mitä opin:**
-- Suunnitteluun kannattaa käyttää reilusti aikaa ennen toteutusta.
-- Pelinkehitys Clauden kanssa on hauskaa.
+- **Tekoälyavusteista ohjelmistokehitystä.** Ohjasin tekoälyagenttia (Claude Code) koko projektin ajan: annoin tavoitteet ja säännöt, tein suunnittelupäätökset ja tarkistin tulokset mittaamalla ja testaamalla.
+- **Pelitestien järjestämistä.** Järjestin pelitestejä puolisolleni ja korjasin peliä havaintojen perusteella. Esimerkiksi ensimmäisen testin jälkeen peliin tuli aloitusruutu ja selkeämpi uhkamittari.
+- **Suunnitteluun kannattaa käyttää reilusti aikaa** ennen toteutusta.
+- **Pelinkehitys Clauden kanssa on hauskaa.**
+
+## Tekoälyavusteinen kehitys
+
+Projekti on tehty kokonaan Claude Coden kanssa. Minä toimin luovana johtajana ja tein suunnittelupäätökset, ja tekoäly toteutti koodin. Isossa projektissa (React + TypeScript, testit, simulaattori) tekoälyn työ pysyy hallittavana vain, jos sen ympärille rakennetaan oikeat käytännöt:
+
+- **Pysyvä muisti.** [`CLAUDE.md`](CLAUDE.md) kertoo agentille arkkitehtuurisäännöt ja komennot, ja `docs/`-kansio toimii projektin muistina istunnosta toiseen: pelisuunnitelma, säännöt, roadmap ja muutosloki.
+- **Päätösloki.** Jokainen pelisuunnittelun valinta on kirjattu perusteluineen ([docs/DECISIONS.md](docs/DECISIONS.md), 66 päätöstä). Agentin tehtävä oli myös kyseenalaistaa heikot ideat ja kertoa vaihtoehtojen hinta.
+- **Mitataan, ei arvata.** Ennen ja jälkeen jokaisen tasapainomuutoksen agentti ajoi simulaation, jossa eri pelaajaprofiilit pelaavat oikealla pelimoottorilla ([docs/BALANCING.md](docs/BALANCING.md)). Päätökset tehtiin lukujen perusteella.
+- **Säännöt, jotka pitävät koodin kunnossa.** Pelilogiikka on erillään käyttöliittymästä, satunnaisuus on siemenellistä ja jokaisella kortilla on oma testinsä. Tyyppitarkistus ja testit ajetaan ennen jokaista committia, ja selaintestit tarkistavat koko pelin kulun.
+- **Pelitestit suoraan tekoälylle.** Peli julkaistiin selaimessa pelattavaksi sivuksi, joka kokoaa pelitestistä raportin (ottelulokit, valinnat ja testaajan vastaukset). Agentti luki raportit ja ehdotti korjaukset niiden perusteella ([docs/PLAYTEST.md](docs/PLAYTEST.md)).
 
 ![Padel Clash, turnausnäkymä](docs/img/tournament.png)
 

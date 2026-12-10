@@ -6,6 +6,10 @@ Padel-aiheinen taktinen deckbuilding-roguelite. Vuoropohjaista korttipeliä, jos
 
 Pelattavissa on lyhyt turnaus (kolme ottelua: kaksi vastustajaa arvotaan kolmesta arkkityypistä, finaalissa odottaa pomo), turnauskartta korttipalkintoineen, poistoineen ja päivityksineen, 20 korttia, kuusi pelaajaominaisuutta, energian säästäminen, tärkeät pisteet ja valmentajan muistilaput ensimmäiseen peliin.
 
+**Mitä opin:**
+- Suunnitteluun kannattaa käyttää reilusti aikaa ennen toteutusta.
+- Pelinkehitys Clauden kanssa on hauskaa.
+
 ![Padel Clash, turnausnäkymä](docs/img/tournament.png)
 
 ## Pähkinänkuoressa

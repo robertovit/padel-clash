@@ -2,6 +2,8 @@
 
 Padel-aiheinen taktinen deckbuilding-roguelite. Vuoropohjaista korttipeliä, jossa jokainen kortti on lyönti, liike tai taktinen ratkaisu padelrallissa. Tavoitteena on uramoodi turnauksineen, harjoitteluineen ja rivaaleineen.
 
+**▶ [Pelaa selaimessa](https://robertovit.github.io/padel-clash/)** – ei asennuksia. Peli on tehty tietokoneen selaimelle; puhelimella se toimii, mutta ei ole hiottu.
+
 > **Tila: kesken jätetty projekti.** Padel Clash oli ensimmäinen game design -harjoitukseni. Jätin projektin kesken, koska en omasta mielestäni saanut pelin ydinsilmukkaa (core loop) enkä tuntumaa (juice) tarpeeksi mielenkiintoisiksi. Repo on jätetty näkyville sellaisenaan: peli on pelattava, ja suunnittelupäätökset, tasapainomittaukset ja pelitestien havainnot on kirjattu `docs/`-kansioon.
 
 Pelattavissa on lyhyt turnaus (kolme ottelua: kaksi vastustajaa arvotaan kolmesta arkkityypistä, finaalissa odottaa pomo), turnauskartta korttipalkintoineen, poistoineen ja päivityksineen, 20 korttia, kuusi pelaajaominaisuutta, energian säästäminen, tärkeät pisteet ja valmentajan muistilaput ensimmäiseen peliin.

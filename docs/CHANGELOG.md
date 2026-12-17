@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 – GitHub Pages
+
+- The game is published on GitHub Pages (https://robertovit.github.io/padel-clash/) by `.github/workflows/pages.yml` on every push to main. README links to it.
+
 ## 2026-12-10 – Development stopped
 
 - The project is left unfinished (decision 66). README and ROADMAP say so.
